@@ -147,6 +147,15 @@ export async function getValidAccessToken(): Promise<string> {
   return refreshed.accessToken;
 }
 
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function renderCallbackHtml(ok: boolean, detail?: string): string {
   const accent = ok ? "#87E64B" : "#F87171";
   const badgeBg = ok ? "rgba(135,230,75,.14)" : "rgba(248,113,113,.14)";
@@ -156,7 +165,7 @@ function renderCallbackHtml(ok: boolean, detail?: string): string {
   const title = ok ? "Peramás CLI connected" : "Authorization failed";
   const body = ok
     ? "Your account is linked securely. You can close this tab and return to your terminal."
-    : detail || "Could not complete sign-in. Please run peramas auth login again.";
+    : escapeHtml(detail || "Could not complete sign-in. Please run peramas auth login again.");
   const hint = ok ? "peramas balance" : "peramas auth login";
 
   return `<!doctype html>
