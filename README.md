@@ -17,7 +17,16 @@ Generate images (`21` models up to `8K`), async videos (`24` models up to `4K`),
 
 ## Quick Start
 
-### Option 1 — Run directly from GitHub (`npx`)
+### Option 1 — Install globally (recommended, works on Windows / macOS / Linux)
+
+```bash
+npm install -g https://github.com/joanperamasc/peramas-cli/archive/refs/heads/main.tar.gz
+
+peramas auth login
+peramas balance
+```
+
+### Option 2 — Run without installing (`npx`)
 
 ```bash
 npx github:joanperamasc/peramas-cli auth login
@@ -27,7 +36,7 @@ npx github:joanperamasc/peramas-cli balance
 > **Tip (always latest version):** Add `--prefer-online` to refresh the `npx` cache after updates:  
 > `npx --prefer-online github:joanperamasc/peramas-cli auth login`
 
-### Option 2 — Clone & install locally
+### Option 3 — Clone & link locally
 
 ```bash
 git clone https://github.com/joanperamasc/peramas-cli.git
