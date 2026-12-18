@@ -147,6 +147,49 @@ export async function getValidAccessToken(): Promise<string> {
   return refreshed.accessToken;
 }
 
+function renderCallbackHtml(ok: boolean, detail?: string): string {
+  const accent = ok ? "#87E64B" : "#F87171";
+  const badgeBg = ok ? "rgba(135,230,75,.14)" : "rgba(248,113,113,.14)";
+  const icon = ok
+    ? `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+    : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+  const title = ok ? "Peramás CLI connected" : "Authorization failed";
+  const body = ok
+    ? "Your account is linked securely. You can close this tab and return to your terminal."
+    : detail || "Could not complete sign-in. Please run peramas auth login again.";
+  const hint = ok ? "peramas balance" : "peramas auth login";
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>${title} — Peramás</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;background-image:radial-gradient(circle at 50% 0%,rgba(135,230,75,.12),transparent 55%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;padding:24px}
+  .card{width:100%;max-width:420px;background:#12161C;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:36px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .badge{width:56px;height:56px;border-radius:16px;background:${badgeBg};border:1px solid ${accent}44;display:inline-flex;align-items:center;justify-content:center;margin-bottom:20px}
+  .brand{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${accent};margin-bottom:8px}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+  p{font-size:14px;line-height:1.55;color:rgba(255,255,255,.7);margin-bottom:22px}
+  .cmd{display:inline-block;background:#0A0D12;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:8px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:${accent}}
+  .foot{margin-top:24px;font-size:12px;color:rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">${icon}</div>
+    <div class="brand">Peramás · CLI</div>
+    <h1>${title}</h1>
+    <p>${body}</p>
+    <code class="cmd">$ ${hint}</code>
+    <div class="foot">peramas.com</div>
+  </main>
+</body>
+</html>`;
+}
+
 export async function loginWithPkceLoopback(options?: {
   port?: number;
   noBrowser?: boolean;
@@ -167,14 +210,16 @@ export async function loginWithPkceLoopback(options?: {
         const state = reqUrl.searchParams.get("state");
         const authCode = reqUrl.searchParams.get("code");
         if (err || !authCode || state !== pkce.state) {
-          res.writeHead(400, { "Content-Type": "text/plain" }).end("Authorization failed.");
+          res
+            .writeHead(400, { "Content-Type": "text/html; charset=utf-8" })
+            .end(renderCallbackHtml(false, err || "Invalid OAuth callback state."));
           server.close();
           reject(new Error(err || "Invalid OAuth callback state."));
           return;
         }
         res
           .writeHead(200, { "Content-Type": "text/html; charset=utf-8" })
-          .end("<h1>Peramas CLI connected.</h1><p>You can close this tab.</p>");
+          .end(renderCallbackHtml(true));
         server.close();
         resolve(authCode);
       } catch (e) {
