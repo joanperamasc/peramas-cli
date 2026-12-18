@@ -1,0 +1,48 @@
+{
+  "name": "@peramas/cli",
+  "version": "0.1.0",
+  "description": "Official Peramas AI CLI powered by peramas-mcp (image, video, audio, edit & stock from your terminal)",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://peramas.com/mcp?tab=cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joanperamasc/peramas-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/joanperamasc/peramas-cli/issues"
+  },
+  "keywords": [
+    "peramas",
+    "ai",
+    "cli",
+    "mcp",
+    "image-generation",
+    "video-generation",
+    "audio",
+    "stock"
+  ],
+  "bin": {
+    "peramas": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/index.js",
+    "prepare": "tsc"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
