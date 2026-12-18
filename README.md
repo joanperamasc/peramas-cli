@@ -24,6 +24,9 @@ npx github:joanperamasc/peramas-cli auth login
 npx github:joanperamasc/peramas-cli balance
 ```
 
+> **Tip (always latest version):** Add `--prefer-online` to refresh the `npx` cache after updates:  
+> `npx --prefer-online github:joanperamasc/peramas-cli auth login`
+
 ### Option 2 — Clone & install locally
 
 ```bash
@@ -35,6 +38,10 @@ npm link
 peramas auth login
 peramas balance
 ```
+
+### Windows Compatibility
+
+`peramas auth login` launches the browser via `rundll32 url.dll,FileProtocolHandler` so `cmd.exe` never truncates OAuth URLs containing `&`, and renders a local Peramás Dark-First confirmation page once linked.
 
 ---
 
@@ -103,9 +110,10 @@ See [SECURITY.md](./SECURITY.md) for more details.
 
 ## Ecosystem
 
-- **MCP Hub & Setup:** [peramas.com/mcp](https://peramas.com/mcp)
-- **Agent Skill (`peramas-ai`):** [peramas.com/skills](https://peramas.com/skills)
-- **Telegram Bot:** [@PeramasAIBot](https://t.me/PeramasAIBot)
+- **CLI Setup Guide:** [peramas.com/mcp?tab=cli](https://peramas.com/mcp?tab=cli)
+- **MCP Hub (`v0.8.0` · 12 tools):** [peramas.com/mcp](https://peramas.com/mcp)
+- **Agent Skill (`peramas-ai@0.8.0`):** [peramas.com/skills](https://peramas.com/skills)
+- **Telegram Bot:** [@PeramasAIBot](https://t.me/PeramasAIBot) ([guide](https://peramas.com/mcp?tab=telegram))
 - **Plans & Pricing:** [peramas.com/plans](https://peramas.com/plans)
 
 ## License
