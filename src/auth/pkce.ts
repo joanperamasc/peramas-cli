@@ -43,15 +43,18 @@ export function buildAuthorizeUrl(params: {
 }
 
 function openBrowser(url: string): void {
-  const cmd =
-    process.platform === "win32"
-      ? "cmd"
-      : process.platform === "darwin"
-        ? "open"
-        : "xdg-open";
-  const args = process.platform === "win32" ? ["/c", "start", "", url] : [url];
   try {
-    const child = spawn(cmd, args, { detached: true, stdio: "ignore" });
+    if (process.platform === "win32") {
+      // Use rundll32 directly so cmd.exe never splits the OAuth URL on `&` characters
+      const child = spawn("rundll32", ["url.dll,FileProtocolHandler", url], {
+        detached: true,
+        stdio: "ignore",
+      });
+      child.unref();
+      return;
+    }
+    const cmd = process.platform === "darwin" ? "open" : "xdg-open";
+    const child = spawn(cmd, [url], { detached: true, stdio: "ignore" });
     child.unref();
   } catch {
     // User can open URL printed to stderr manually
